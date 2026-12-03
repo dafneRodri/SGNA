@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proveedores - Gestor Agéntico</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root { --azul-p: #1E3A8A; --azul-b: #3B82F6; --fondo: #F8FAFC; --texto: #1E293B; --gris: #64748B; --borde: #E2E8F0; --verde: #10B981; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #E2E8F0; padding: 20px;}
+        .screen-container { width: 100%; max-width: 1440px; height: 900px; max-height: 95vh; background: var(--fondo); display: flex; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; position: relative;}
+        .sidebar { width: 260px; background: var(--azul-p); color: white; display: flex; flex-direction: column; padding: 20px 0; flex-shrink: 0;}
+        .logo-container { display: flex; align-items: center; gap: 10px; padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; text-decoration: none; color: white; }
+        .logo-icono { background: var(--azul-b); padding: 8px; border-radius: 8px; font-size: 20px; }
+        .menu { list-style: none; flex: 1; overflow-y: auto;}
+        .menu li a { padding: 15px 20px; display: flex; align-items: center; gap: 15px; text-decoration: none; color: white; font-size: 16px; }
+        .menu li a:hover, .menu li a.active { background: rgba(59,130,246,0.2); border-left: 4px solid var(--azul-b); }
+        .usuario-info { padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; justify-content: space-between;}
+        .avatar { width: 35px; height: 35px; background: white; color: var(--azul-p); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .main-content { flex: 1; padding: 30px; overflow-y: auto; }
+        .header { display: flex; justify-content: space-between; margin-bottom: 25px; }
+        .header h2 { font-size: 28px; color: var(--azul-p); }
+        .btn { background: var(--azul-p); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;}
+        .card { background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--borde); margin-bottom: 20px; }
+        .alerta-agente { background: #E0F2FE; border-left: 5px solid var(--azul-b); padding: 15px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid var(--borde); }
+        th { background: #F1F5F9; color: var(--gris); }
+        .badge { padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .bg-amarillo { background: #FEF3C7; color: #92400E; }
+        .bg-verde { background: #D1FAE5; color: #065F46; }
+        .agente-flotante { position: absolute; bottom: 30px; right: 30px; width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid var(--borde); box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 10;}
+        .maletin-svg { width: 40px; height: 40px; }
+        
+        /* Modales */
+        .modal { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 100;}
+        .modal-content { background: white; padding: 30px; border-radius: 12px; width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+        .modal-content h3 { color: var(--azul-p); margin-bottom: 20px;}
+        .modal-content .input-group { margin-bottom: 15px; }
+        .modal-content label { display: block; margin-bottom: 5px; font-weight: 600;}
+        .modal-content input, .modal-content textarea { width: 100%; padding: 10px; border: 1px solid var(--borde); border-radius: 8px; }
+        .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;}
+        
+        /* Notificación Bonita */
+        .toast { position: absolute; top: 30px; right: 30px; background: white; border-left: 4px solid #10B981; padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: none; align-items: center; gap: 15px; z-index: 200; }
+        .toast.active { display: flex; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="screen-container">
+        <nav class="sidebar">
+            <a href="index.html" class="logo-container"><div class="logo-icono"><i class="ph ph-briefcase"></i></div><div><h1 style="font-size: 16px;">Gestor Agéntico</h1></div></a>
+            <ul class="menu">
+                <li><a href="index.html"><i class="ph ph-house"></i> Inicio</a></li>
+                <li><a href="productos.html"><i class="ph ph-tag"></i> Productos</a></li>
+                <li><a href="inventario.html"><i class="ph ph-archive"></i> Inventario</a></li>
+                <li><a href="ventas.html"><i class="ph ph-shopping-cart"></i> Ventas</a></li>
+                <li><a href="proveedores.html" class="active"><i class="ph ph-truck"></i> Proveedores</a></li>
+                <li><a href="reportes.html"><i class="ph ph-chart-bar"></i> Reportes</a></li>
+                <li><a href="asistente.html"><i class="ph ph-robot"></i> Asistente</a></li>
+            </ul>
+            <div class="usuario-info">
+                <div style="display: flex; align-items: center; gap: 10px;"><div class="avatar">EL</div><div><div>Elena López</div><div style="font-size: 12px; color:#cbd5e1;">Admin</div></div></div>
+                <a href="login.html" style="color: #FCA5A5;"><i class="ph ph-sign-out" style="font-size: 24px;"></i></a>
+            </div>
+        </nav>
+        <main class="main-content">
+            <div class="header">
+                <div><h2>Proveedores</h2><p style="color: var(--gris);">Directorio de proveedores, tiempos de entrega y órdenes de compra activas.</p></div>
+                <div style="display: flex; gap: 10px;">
+                    <!-- BOTÓN ESCUCHAR AGREGADO AQUÍ -->
+                    <button class="btn" style="background: white; color: var(--azul-p); border: 2px solid var(--azul-p);" onclick="mostrarToast('Leyendo pantalla...')"><i class="ph ph-speaker-high"></i> Escuchar</button>
+                    <button class="btn" onclick="document.getElementById('modal-nuevo').style.display='flex'"><i class="ph ph-plus"></i> Nuevo proveedor</button>
+                </div>
+            </div>
+
+            <div class="alerta-agente">
+                <div>
+                    <strong style="color: var(--azul-p);">Borrador sugerido por el Asistente: Orden #ORD-209</strong><br>
+                    <span style="color: var(--gris); font-size: 14px;">Lino Studio · 15 piezas (Blusa Lino Blanca M) · Total estimado $4,125.00</span>
+                </div>
+                <button class="btn" onclick="document.getElementById('modal-orden').style.display='flex'">Enviar orden</button>
+            </div>
+
+            <div class="card">
+                <table>
+                    <tr><th>Proveedor</th><th>Contacto</th><th>Entrega promedio</th><th>Estado</th><th>Acción</th></tr>
+                    <tr><td><strong>Lino Studio</strong></td><td>Mariana Vega</td><td>3 días hábiles</td><td><span class="badge bg-amarillo">Pedido pendiente</span></td><td><button class="btn" onclick="document.getElementById('modal-orden').style.display='flex'">Crear orden</button></td></tr>
+                    <tr><td><strong>Vértice Moda</strong></td><td>Roberto Sáenz</td><td>5 días hábiles</td><td><span class="badge bg-verde">Al corriente</span></td><td><button class="btn" onclick="document.getElementById('modal-orden').style.display='flex'">Crear orden</button></td></tr>
+                </table>
+            </div>
+        </main>
+
+        <div class="modal" id="modal-nuevo">
+            <div class="modal-content">
+                <h3>Registrar Nuevo Proveedor</h3>
+                <div class="input-group"><label>Nombre de la empresa</label><input type="text" placeholder="Ej. Textiles del Norte"></div>
+                <div class="input-group"><label>Nombre del contacto</label><input type="text" placeholder="Ej. Juan Pérez"></div>
+                <div class="input-group"><label>Teléfono</label><input type="text" placeholder="55 1234 5678"></div>
+                <div class="modal-buttons">
+                    <button class="btn" style="background: white; color: var(--texto); border: 1px solid var(--borde);" onclick="document.getElementById('modal-nuevo').style.display='none'">Cancelar</button>
+                    <button class="btn" onclick="mostrarToast('Proveedor guardado exitosamente.'); document.getElementById('modal-nuevo').style.display='none'">Guardar Proveedor</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal-orden">
+            <div class="modal-content">
+                <h3>Crear Orden de Compra</h3>
+                <p style="margin-bottom: 15px; color: var(--gris);">Productos solicitados al proveedor:</p>
+                <div style="background: var(--fondo); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>15x Blusa Lino Blanca M</span> <strong>$4,125.00</strong></div>
+                    <div style="display: flex; justify-content: space-between; color: var(--gris);"><span>Fecha estimada de entrega:</span> <span>3 días hábiles</span></div>
+                </div>
+                <div class="input-group"><label>Notas adicionales (opcional)</label><textarea rows="2"></textarea></div>
+                <div class="modal-buttons">
+                    <button class="btn" style="background: white; color: var(--texto); border: 1px solid var(--borde);" onclick="document.getElementById('modal-orden').style.display='none'">Cancelar</button>
+                    <button class="btn" onclick="mostrarToast('Orden enviada al proveedor exitosamente.'); document.getElementById('modal-orden').style.display='none'">Confirmar Orden</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="agente-flotante" onclick="mostrarToast('He preparado el borrador del pedido de Lino Studio.')">
+            <svg class="maletin-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="30" width="60" height="50" rx="8" fill="#C28B5E"/><path d="M35 30V20C35 15 40 10 50 10C60 10 65 15 65 20V30" stroke="#C28B5E" stroke-width="6" stroke-linecap="round"/><rect x="30" y="45" width="40" height="25" rx="4" fill="#5C3A21"/><circle cx="42" cy="55" r="3" fill="white"/><circle cx="58" cy="55" r="3" fill="white"/><path d="M45 62C48 65 52 65 55 62" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+
+        <div class="toast" id="toast">
+            <i class="ph ph-check-circle" style="font-size: 24px; color: #10B981;"></i>
+            <div><strong style="color: var(--texto);">Sistema</strong><br><span style="color: var(--texto);" id="toast-msg">Mensaje</span></div>
+        </div>
+    </div>
+    <script>
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = mensaje;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }
+    </script>
+</body>
+</html>

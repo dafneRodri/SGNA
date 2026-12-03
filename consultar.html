@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Precios</title>
+    <style>
+        :root { --azul-p: #1E3A8A; --azul-b: #3B82F6; --fondo: #F8FAFC; --texto: #1E293B; --gris: #64748B; --borde: #E2E8F0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { display: flex; height: 100vh; background: var(--fondo); color: var(--texto); }
+        .sidebar { width: 260px; background: var(--azul-p); color: white; display: flex; flex-direction: column; padding: 20px 0; }
+        .logo-container { display: flex; align-items: center; gap: 10px; padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; text-decoration: none; color: white; }
+        .logo-icono { background: var(--azul-b); padding: 8px; border-radius: 8px; font-weight: bold; }
+        .menu { list-style: none; flex: 1; }
+        .menu li a { padding: 15px 20px; display: flex; align-items: center; gap: 15px; text-decoration: none; color: white; font-size: 16px; }
+        .menu li a:hover, .menu li a.active { background: rgba(59,130,246,0.2); border-left: 4px solid var(--azul-b); }
+        .usuario-info { padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 35px; height: 35px; background: white; color: var(--azul-p); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .main-content { flex: 1; padding: 30px; }
+        .header { display: flex; justify-content: space-between; margin-bottom: 25px; }
+        .header h2 { font-size: 28px; color: var(--azul-p); }
+        .btn { background: var(--azul-p); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; }
+        .card { background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--borde); margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid var(--borde); }
+        th { background: #F1F5F9; color: var(--gris); }
+        .badge { padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .bg-verde { background: #D1FAE5; color: #065F46; }
+        .bg-rojo { background: #FEE2E2; color: #991B1B; }
+        .agente-flotante { position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px; background: #D97706; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; border: 4px solid white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .chat-container { position: fixed; bottom: 110px; right: 30px; width: 350px; background: white; border-radius: 12px; border: 1px solid var(--borde); display: none; flex-direction: column; }
+        .chat-container.active { display: flex; }
+        .chat-header { background: var(--azul-p); color: white; padding: 15px; display: flex; justify-content: space-between; border-radius: 12px 12px 0 0; }
+        .chat-body { padding: 15px; height: 150px; background: var(--fondo); }
+        .chat-msg { background: white; padding: 12px; border-radius: 8px; border-left: 3px solid var(--azul-b); font-size: 14px; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <a href="index.html" class="logo-container"><div class="logo-icono">GNA</div><div><h1 style="font-size: 16px;">Gestor Agéntico</h1></div></a>
+        <ul class="menu">
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="consultar.html" class="active">🔍 Consultar Precios</a></li>
+            <li><a href="ventas.html">🛒 Punto de Venta</a></li>
+            <li><a href="inventario.html">📦 Inventario</a></li>
+        </ul>
+        <div class="usuario-info"><div class="avatar">EL</div><div>Elena López</div></div>
+    </nav>
+
+    <main class="main-content">
+        <div class="header">
+            <div><h2>Consultar Precios</h2><p style="color: var(--gris);">Verifica disponibilidad</p></div>
+            <button class="btn" style="background: white; color: var(--azul-p); border: 2px solid var(--azul-p);" onclick="alert('🔊 Leyendo pantalla...')">🔊 Escuchar</button>
+        </div>
+        <div class="card" style="display: flex; gap: 15px;">
+            <input type="text" placeholder="Buscar producto..." style="flex: 1; padding: 15px; border: 1px solid var(--borde); border-radius: 8px; font-size: 16px;">
+            <button class="btn" onclick="alert('📷 Escáner activado')">Escanear código</button>
+        </div>
+        <div class="card">
+            <table>
+                <tr><th>Producto</th><th>Stock</th><th>Precio</th></tr>
+                <tr><td>Camisa Lino V</td><td><span class="badge bg-verde">24 pzas</span></td><td>$540.00</td></tr>
+                <tr><td>Pantalón Vestir</td><td><span class="badge bg-rojo">4 pzas</span></td><td>$780.00</td></tr>
+            </table>
+        </div>
+    </main>
+
+    <div class="agente-flotante" onclick="toggleChat()">💼</div>
+    <div class="chat-container" id="chat">
+        <div class="chat-header"><span>💼 Asistente</span><span style="cursor:pointer;" onclick="toggleChat()">✖</span></div>
+        <div class="chat-body"><div class="chat-msg">¿Buscas algún producto en especial?</div></div>
+    </div>
+
+    <script>
+        function toggleChat() { document.getElementById('chat').classList.toggle('active'); }
+    </script>
+</body>
+</html>

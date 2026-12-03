@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Punto de Venta - Empleado</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root { --azul-p: #1E3A8A; --azul-b: #3B82F6; --fondo: #F8FAFC; --texto: #1E293B; --gris: #64748B; --borde: #E2E8F0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #E2E8F0; padding: 20px;}
+        .screen-container { width: 100%; max-width: 1440px; height: 900px; max-height: 95vh; background: var(--fondo); display: flex; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; position: relative;}
+        .sidebar { width: 260px; background: var(--azul-p); color: white; display: flex; flex-direction: column; padding: 20px 0; flex-shrink: 0;}
+        .logo-container { display: flex; align-items: center; gap: 10px; padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; text-decoration: none; color: white; }
+        .logo-icono { background: var(--azul-b); padding: 8px; border-radius: 8px; font-size: 20px; }
+        .menu { list-style: none; flex: 1; overflow-y: auto;}
+        .menu li a { padding: 15px 20px; display: flex; align-items: center; gap: 15px; text-decoration: none; color: white; font-size: 16px; }
+        .menu li a:hover, .menu li a.active { background: rgba(59,130,246,0.2); border-left: 4px solid var(--azul-b); }
+        .usuario-info { padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; justify-content: space-between;}
+        .avatar { width: 35px; height: 35px; background: white; color: var(--azul-p); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .main-content { flex: 1; padding: 30px; display: flex; flex-direction: column; overflow-y: auto;}
+        .header { display: flex; justify-content: space-between; margin-bottom: 25px; }
+        .header h2 { font-size: 28px; color: var(--azul-p); }
+        .btn { background: var(--azul-p); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .card { background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--borde); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid var(--borde); }
+        th { color: var(--gris); }
+        input { padding: 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 16px; }
+        .agente-flotante { position: absolute; bottom: 30px; right: 30px; width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid var(--borde); box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 10;}
+        .maletin-svg { width: 40px; height: 40px; }
+
+        .metodo-pago { flex: 1; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; background: white; color: var(--texto); border: 1px solid var(--borde); transition: 0.2s; }
+        .metodo-pago.activo { background: white; color: var(--azul-p); border: 2px solid var(--azul-p); }
+        .metodo-pago.inactivo { background: #f1f5f9; color: #94a3b8; border: 1px solid var(--borde); }
+
+        /* Notificación Bonita */
+        .toast { position: absolute; top: 30px; right: 30px; background: white; border-left: 4px solid #10B981; padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: none; align-items: center; gap: 15px; z-index: 100; }
+        .toast.active { display: flex; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="screen-container">
+        <nav class="sidebar">
+            <a href="#" class="logo-container"><div class="logo-icono"><i class="ph ph-briefcase"></i></div><div><h1 style="font-size: 16px;">Gestor Agéntico</h1></div></a>
+            <ul class="menu">
+                <li><a href="ventas_empleado.html" class="active"><i class="ph ph-shopping-cart"></i> Punto de Venta</a></li>
+                <li><a href="consultar_empleado.html"><i class="ph ph-magnifying-glass"></i> Consultar Precios</a></li>
+                <li><a href="corte_caja.html"><i class="ph ph-receipt"></i> Corte de Caja</a></li>
+            </ul>
+            <div class="usuario-info">
+                <div style="display: flex; align-items: center; gap: 10px;"><div class="avatar">CR</div><div><div>Carlos Ruiz</div></div></div>
+                <a href="login.html" style="color: #FCA5A5;"><i class="ph ph-sign-out" style="font-size: 24px;"></i></a>
+            </div>
+        </nav>
+        <main class="main-content">
+            <div class="header">
+                <div><h2>Punto de Venta</h2></div>
+                <button class="btn" style="background: white; color: var(--azul-p); border: 2px solid var(--azul-p);" onclick="mostrarToast('Leyendo pantalla...')"><i class="ph ph-speaker-high"></i> Escuchar</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; flex: 1;">
+                <div class="card">
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="Buscar producto..." style="flex: 1;">
+                        <button class="btn"><i class="ph ph-barcode"></i> Escanear</button>
+                    </div>
+                    <table>
+                        <tr><th>Producto</th><th>Cant</th><th>Subtotal</th></tr>
+                        <tr><td><strong>Camisa Lino Cuello V</strong></td><td>1</td><td>$540.00</td></tr>
+                        <tr><td><strong>Playera Básica Algodón</strong></td><td>2</td><td>$440.00</td></tr>
+                    </table>
+                </div>
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <p style="color: var(--gris); font-weight: 600;">Total a pagar</p>
+                        <h2 style="font-size: 48px; color: var(--azul-p); margin-bottom: 20px;">$980.00</h2>
+                        
+                        <p style="font-weight: 600; margin-bottom: 10px; font-size: 14px; color: var(--gris);">Método de pago</p>
+                        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                            <div class="metodo-pago activo" id="btn-efectivo" onclick="seleccionarPago('efectivo')">
+                                <i class="ph ph-money"></i> Efectivo
+                            </div>
+                            <div class="metodo-pago inactivo" id="btn-tarjeta" onclick="seleccionarPago('tarjeta')">
+                                <i class="ph ph-credit-card"></i> Tarjeta
+                            </div>
+                        </div>
+                    </div>
+                    <a class="btn" style="font-size: 20px; padding: 20px;" onclick="mostrarToast('Venta exitosa. Cambio: $20.00'); setTimeout(() => window.location.href='login.html', 2000);">COBRAR</a>
+                </div>
+            </div>
+        </main>
+
+        <div class="agente-flotante" onclick="mostrarToast('Hola Carlos, ¿necesitas ayuda con la caja?')">
+            <svg class="maletin-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="30" width="60" height="50" rx="8" fill="#C28B5E"/><path d="M35 30V20C35 15 40 10 50 10C60 10 65 15 65 20V30" stroke="#C28B5E" stroke-width="6" stroke-linecap="round"/><rect x="30" y="45" width="40" height="25" rx="4" fill="#5C3A21"/><circle cx="42" cy="55" r="3" fill="white"/><circle cx="58" cy="55" r="3" fill="white"/><path d="M45 62C48 65 52 65 55 62" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+
+        <div class="toast" id="toast">
+            <i class="ph ph-check-circle" style="font-size: 24px; color: #10B981;"></i>
+            <div><strong style="color: var(--texto);">Sistema</strong><br><span style="color: var(--texto);" id="toast-msg">Mensaje</span></div>
+        </div>
+    </div>
+
+    <script>
+        function seleccionarPago(metodo) {
+            const btnEf = document.getElementById('btn-efectivo');
+            const btnTa = document.getElementById('btn-tarjeta');
+            if (metodo === 'efectivo') {
+                btnEf.className = 'metodo-pago activo';
+                btnTa.className = 'metodo-pago inactivo';
+            } else {
+                btnEf.className = 'metodo-pago inactivo';
+                btnTa.className = 'metodo-pago activo';
+            }
+        }
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = mensaje;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }
+    </script>
+</body>
+</html>

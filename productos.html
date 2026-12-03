@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Productos</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root { --azul-p: #1E3A8A; --azul-b: #3B82F6; --fondo: #F8FAFC; --texto: #1E293B; --gris: #64748B; --borde: #E2E8F0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #E2E8F0; padding: 20px;}
+        .screen-container { width: 100%; max-width: 1440px; height: 900px; max-height: 95vh; background: var(--fondo); display: flex; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; position: relative;}
+        .sidebar { width: 260px; background: var(--azul-p); color: white; display: flex; flex-direction: column; padding: 20px 0; flex-shrink: 0;}
+        .logo-container { display: flex; align-items: center; gap: 10px; padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; text-decoration: none; color: white; }
+        .logo-icono { background: var(--azul-b); padding: 8px; border-radius: 8px; font-size: 20px; }
+        .menu { list-style: none; flex: 1; overflow-y: auto;}
+        .menu li a { padding: 15px 20px; display: flex; align-items: center; gap: 15px; text-decoration: none; color: white; font-size: 16px; }
+        .menu li a:hover, .menu li a.active { background: rgba(59,130,246,0.2); border-left: 4px solid var(--azul-b); }
+        .usuario-info { padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; justify-content: space-between;}
+        .avatar { width: 35px; height: 35px; background: white; color: var(--azul-p); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .main-content { flex: 1; padding: 30px; overflow-y: auto; }
+        .header { display: flex; justify-content: space-between; margin-bottom: 25px; }
+        .header h2 { font-size: 28px; color: var(--azul-p); }
+        .btn { background: var(--azul-p); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; }
+        .card { background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--borde); margin-bottom: 20px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 16px; }
+        .agente-flotante { position: absolute; bottom: 30px; right: 30px; width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid var(--borde); box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 10;}
+        .maletin-svg { width: 40px; height: 40px; }
+        /* Notificación Bonita */
+        .toast { position: absolute; top: 30px; right: 30px; background: white; border-left: 4px solid #10B981; padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: none; align-items: center; gap: 15px; z-index: 100; }
+        .toast.active { display: flex; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="screen-container">
+        <nav class="sidebar">
+            <a href="index.html" class="logo-container"><div class="logo-icono"><i class="ph ph-briefcase"></i></div><div><h1 style="font-size: 16px;">Gestor Agéntico</h1></div></a>
+            <ul class="menu">
+                <li><a href="index.html"><i class="ph ph-house"></i> Inicio</a></li>
+                <li><a href="productos.html" class="active"><i class="ph ph-tag"></i> Productos</a></li>
+                <li><a href="inventario.html"><i class="ph ph-archive"></i> Inventario</a></li>
+                <li><a href="ventas.html"><i class="ph ph-shopping-cart"></i> Ventas</a></li>
+                <li><a href="proveedores.html"><i class="ph ph-truck"></i> Proveedores</a></li>
+                <li><a href="reportes.html"><i class="ph ph-chart-bar"></i> Reportes</a></li>
+                <li><a href="asistente.html"><i class="ph ph-robot"></i> Asistente</a></li>
+            </ul>
+            <div class="usuario-info">
+                <div style="display: flex; align-items: center; gap: 10px;"><div class="avatar">EL</div><div><div>Elena López</div></div></div>
+                <a href="login.html" style="color: #FCA5A5;"><i class="ph ph-sign-out" style="font-size: 24px;"></i></a>
+            </div>
+        </nav>
+        <main class="main-content">
+            <div class="header">
+                <div><h2>Registro de Productos Dinámico</h2></div>
+                <button class="btn" style="background: white; color: var(--azul-p); border: 2px solid var(--azul-p);" onclick="mostrarToast('Leyendo pantalla...')"><i class="ph ph-speaker-high"></i> Escuchar</button>
+            </div>
+            
+            <div style="margin-bottom: 20px; display: flex; gap: 10px;">
+                <button class="btn" style="background: var(--azul-p);">Boutique / Ropa</button>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">Datos estándar del producto</h3>
+                <div class="form-grid">
+                    <div class="input-group"><label>ID del producto</label><input type="text" value="PRD-0482" disabled style="background: #f1f5f9;"></div>
+                    <div class="input-group"><label>Código de barras</label><input type="text" value="7501055389124"></div>
+                    <div class="input-group" style="grid-column: span 2;"><label>Nombre del producto</label><input type="text" value="Blusa de Lino Cuello V"></div>
+                    <div class="input-group"><label>Precio de venta (MXN)</label><input type="text" value="$ 540.00"></div>
+                    <div class="input-group"><label>Stock inicial</label><input type="number" value="18"></div>
+                    <div class="input-group"><label>Stock mínimo</label><input type="number" value="5"></div>
+                </div>
+            </div>
+
+            <div class="card" style="background: #F0F9FF; border-color: #BAE6FD;">
+                <h3 style="color: var(--azul-p); margin-bottom: 15px;"><i class="ph ph-sliders"></i> Atributos dinámicos: Boutique / Ropa</h3>
+                <div class="form-grid">
+                    <div class="input-group"><label>Talla</label><select><option>M — Mediana</option></select></div>
+                    <div class="input-group"><label>Color</label><select><option>Azul Marino</option></select></div>
+                    <div class="input-group" style="grid-column: span 2;"><label>Marca</label><input type="text" value="Lino Studio"></div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="btn" style="background: white; color: var(--texto); border: 1px solid var(--borde);">Cancelar</button>
+                <button class="btn" onclick="mostrarToast('Producto guardado exitosamente.')"><i class="ph ph-floppy-disk"></i> Guardar producto</button>
+            </div>
+        </main>
+
+        <div class="agente-flotante" onclick="mostrarToast('Hola, soy tu asistente. ¿Necesitas ayuda con el registro?')">
+            <svg class="maletin-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="30" width="60" height="50" rx="8" fill="#C28B5E"/><path d="M35 30V20C35 15 40 10 50 10C60 10 65 15 65 20V30" stroke="#C28B5E" stroke-width="6" stroke-linecap="round"/><rect x="30" y="45" width="40" height="25" rx="4" fill="#5C3A21"/><circle cx="42" cy="55" r="3" fill="white"/><circle cx="58" cy="55" r="3" fill="white"/><path d="M45 62C48 65 52 65 55 62" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+
+        <div class="toast" id="toast">
+            <i class="ph ph-check-circle" style="font-size: 24px; color: #10B981;"></i>
+            <div><strong style="color: var(--texto);">Sistema</strong><br><span style="color: var(--texto);" id="toast-msg">Mensaje</span></div>
+        </div>
+    </div>
+    <script>
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = mensaje;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }
+    </script>
+</body>
+</html>

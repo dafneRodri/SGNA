@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Asistente Agéntico</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root { --azul-p: #1E3A8A; --azul-b: #3B82F6; --fondo: #F8FAFC; --texto: #1E293B; --gris: #64748B; --borde: #E2E8F0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #E2E8F0; padding: 20px;}
+        .screen-container { width: 100%; max-width: 1440px; height: 900px; max-height: 95vh; background: var(--fondo); display: flex; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; position: relative; }
+        .sidebar { width: 260px; background: var(--azul-p); color: white; display: flex; flex-direction: column; padding: 20px 0; flex-shrink: 0; height: 100%; }
+        .logo-container { display: flex; align-items: center; gap: 10px; padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; text-decoration: none; color: white; }
+        .logo-icono { background: var(--azul-b); padding: 8px; border-radius: 8px; font-size: 20px; }
+        .menu { list-style: none; flex: 1; overflow-y: auto;}
+        .menu li a { padding: 15px 20px; display: flex; align-items: center; gap: 15px; text-decoration: none; color: white; font-size: 16px; }
+        .menu li a:hover, .menu li a.active { background: rgba(59,130,246,0.2); border-left: 4px solid var(--azul-b); }
+        .usuario-info { padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; justify-content: space-between;}
+        .avatar { width: 35px; height: 35px; background: white; color: var(--azul-p); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .main-content { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; }
+        .header { display: flex; justify-content: space-between; margin-bottom: 25px; }
+        .header h2 { font-size: 28px; color: var(--azul-p); }
+        .btn { background: var(--azul-p); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .chat-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; flex: 1; }
+        .chat-box { background: white; border-radius: 12px; border: 1px solid var(--borde); display: flex; flex-direction: column; }
+        .chat-content { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .msg-agente { background: #F0F9FF; padding: 15px; border-radius: 8px; max-width: 80%; align-self: flex-start; border-left: 3px solid var(--azul-b); }
+        .msg-user { background: var(--azul-p); color: white; padding: 15px; border-radius: 8px; max-width: 80%; align-self: flex-end; }
+        .chat-input { padding: 15px; border-top: 1px solid var(--borde); display: flex; gap: 10px; }
+        .chat-input input { flex: 1; padding: 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 16px;}
+        .card-side { background: white; border-radius: 12px; border: 1px solid var(--borde); padding: 20px; }
+        .tag { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .tag-activo { background: #D1FAE5; color: #065F46; }
+        .tag-pausado { background: #FEF3C7; color: #92400E; }
+        .maletin-svg { width: 40px; height: 40px; }
+        .toast { position: absolute; top: 30px; right: 30px; background: white; border-left: 4px solid #10B981; padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: none; align-items: center; gap: 15px; z-index: 100; }
+        .toast.active { display: flex; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="screen-container">
+        <nav class="sidebar">
+            <a href="index.html" class="logo-container"><div class="logo-icono"><i class="ph ph-briefcase"></i></div><div><h1 style="font-size: 16px;">Gestor Agéntico</h1></div></a>
+            <ul class="menu">
+                <li><a href="index.html"><i class="ph ph-house"></i> Inicio</a></li>
+                <li><a href="productos.html"><i class="ph ph-tag"></i> Productos</a></li>
+                <li><a href="inventario.html"><i class="ph ph-archive"></i> Inventario</a></li>
+                <li><a href="ventas.html"><i class="ph ph-shopping-cart"></i> Ventas</a></li>
+                <li><a href="proveedores.html"><i class="ph ph-truck"></i> Proveedores</a></li>
+                <li><a href="reportes.html"><i class="ph ph-chart-bar"></i> Reportes</a></li>
+                <li><a href="asistente.html" class="active"><i class="ph ph-robot"></i> Asistente</a></li>
+            </ul>
+            <div class="usuario-info">
+                <div style="display: flex; align-items: center; gap: 10px;"><div class="avatar">EL</div><div><div>Elena López</div><div style="font-size: 12px; color:#cbd5e1;">Admin</div></div></div>
+                <a href="login.html" style="color: #FCA5A5;"><i class="ph ph-sign-out" style="font-size: 24px;"></i></a>
+            </div>
+        </nav>
+        <main class="main-content">
+            <div class="header">
+                <div><h2>Centro del Asistente Agéntico</h2><p style="color: var(--gris);">Automatizaciones inteligentes, alertas de compra y análisis.</p></div>
+                <button class="btn" style="background: white; color: var(--azul-p); border: 2px solid var(--azul-p);" onclick="mostrarToast('Leyendo pantalla...')"><i class="ph ph-speaker-high"></i> Escuchar</button>
+            </div>
+
+            <div class="chat-layout">
+                <div class="chat-box">
+                    <div class="chat-content">
+                        <div class="msg-agente">
+                            <strong>Asistente · 09:42</strong><br><br>
+                            Detecté que te queda poca mercancía en 3 SKU críticos (Blusa Lino Blanca M, Pantalón Vestir T-32 y Falda Midi S). ¿Genero el pedido automático a tus proveedores?
+                        </div>
+                        <div class="msg-user">
+                            Sí, prepara el borrador para Lino Studio y muéstrame el costo.
+                        </div>
+                        <div class="msg-agente" style="background: white; border: 1px solid var(--borde); border-left: 4px solid var(--azul-p);">
+                            <strong style="color: var(--azul-p);">Borrador #ORD-209 listo</strong><br>
+                            15 piezas de Blusa Lino Blanca M · Proveedor: Lino Studio · Total estimado: $4,125.00 MXN.
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Pregunta sobre ventas, inventario o pide una acción..." id="chat-input-txt">
+                        <button class="btn" onclick="enviarMensaje()"><i class="ph ph-paper-plane-right"></i> Enviar</button>
+                    </div>
+                </div>
+
+                <div class="card-side">
+                    <h3 style="margin-bottom: 20px;">Automatizaciones activas</h3>
+                    <div style="background: var(--fondo); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong>Alerta de stock mínimo</strong>
+                            <span class="tag tag-activo">Activo</span>
+                        </div>
+                        <p style="font-size: 14px; color: var(--gris);">Avisa y prepara borrador cuando un producto baja del mínimo.</p>
+                    </div>
+                    <div style="background: var(--fondo); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong>Auditoría de corte de caja</strong>
+                            <span class="tag tag-activo">Activo</span>
+                        </div>
+                        <p style="font-size: 14px; color: var(--gris);">Verifica diferencias entre efectivo contado y tickets del turno.</p>
+                    </div>
+                    <div style="background: var(--fondo); padding: 15px; border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong>Reporte semanal</strong>
+                            <span class="tag tag-pausado">Pausado</span>
+                        </div>
+                        <p style="font-size: 14px; color: var(--gris);">Envía resumen de ganancias cada lunes a las 08:00 hrs.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="toast" id="toast">
+            <i class="ph ph-check-circle" style="font-size: 24px; color: #10B981;"></i>
+            <div><strong style="color: var(--texto);">Asistente Agéntico</strong><br><span style="color: var(--texto);" id="toast-msg">Mensaje</span></div>
+        </div>
+    </div>
+    <script>
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = mensaje;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }
+
+        function enviarMensaje() {
+            const input = document.getElementById('chat-input-txt');
+            if(input.value.trim() === '') return;
+            mostrarToast('Mensaje enviado al asistente. Procesando...');
+            input.value = '';
+        }
+    </script>
+</body>
+</html>
